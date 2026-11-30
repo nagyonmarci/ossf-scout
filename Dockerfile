@@ -26,7 +26,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
     CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /go/bin/ossf-scout .
 RUN --mount=type=cache,target=/go/pkg/mod \
     --mount=type=cache,target=/root/.cache/go-build \
-    go install github.com/ossf/scorecard/v5@v5.6.0 && \
+    go install github.com/ossf/scorecard/v5@v5.7.0 && \
     go install github.com/zricethezav/gitleaks/v8@v8.30.1 && \
     go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12 && \
     go install github.com/google/osv-scanner/v2/cmd/osv-scanner@v2.7.1
@@ -37,9 +37,9 @@ FROM --platform=$BUILDPLATFORM cgr.dev/chainguard/wolfi-base@sha256:f451ed0bb366
 ARG TARGETARCH
 ARG TRIVY_VERSION=0.76.2
 ARG HELM_VERSION=4.3.2
-ARG ZIZMOR_VERSION=1.25.2
+ARG ZIZMOR_VERSION=1.33.1
 ARG KUBELINTER_VERSION=0.8.3
-ARG TRUFFLEHOG_VERSION=3.99.9
+ARG TRUFFLEHOG_VERSION=3.100.1
 RUN apk add --no-cache curl ca-certificates && mkdir -p /export/bin
 
 # trivy — SHA256 verified

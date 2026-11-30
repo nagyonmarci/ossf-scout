@@ -1,8 +1,6 @@
 module github.com/nagyonmarci/ossf-scout
 
-go 1.26.0
-
-toolchain go1.26.11
+go 1.27.4
 
 require (
 	github.com/go-pdf/fpdf v0.9.0

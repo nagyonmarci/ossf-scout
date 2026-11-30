@@ -46,6 +46,16 @@
       "matchUpdateTypes": ["digest"],
       "groupName": "Docker base image digests",
       "automerge": false
+    },
+    {
+      "description": "Bump zizmor-action and both zizmor versions (workflow input, Dockerfile ARG) together: the action fails on zizmor versions it has no lockfile for (see #97). Must stay after the Dockerfile tools group to override its groupName",
+      "matchPackageNames": ["zizmorcore/zizmor-action", "ghcr.io/zizmorcore/zizmor", "zizmorcore/zizmor"],
+      "groupName": "zizmor"
+    },
+    {
+      "description": "Never digest-pin the zizmor-action version input: the action looks up a lockfile by plain version",
+      "matchPackageNames": ["ghcr.io/zizmorcore/zizmor"],
+      "pinDigests": false
     }
   ],
 

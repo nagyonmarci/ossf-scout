@@ -61,3 +61,10 @@ jobs:
 
       - name: Lint
         uses: golangci/golangci-lint-action@82606bf257cbaff209d206a39f5134f0cfbfd2ee # v9.2.1
+
+      # ponytail: bintools stage only (~30s); full image build skipped, it pulls go install tools and takes minutes
+      - name: Docker bintools stage (verifies pinned tool SHA256s)
+        run: |
+          for arch in amd64 arm64; do
+            docker build --target bintools --platform "linux/$arch" .
+          done

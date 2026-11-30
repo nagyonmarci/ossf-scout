@@ -78,8 +78,8 @@ RUN ARCH=$([ "$TARGETARCH" = "arm64" ] && echo "_arm64" || echo "") && \
 # trufflehog — SHA256 verified
 RUN ARCH=$([ "$TARGETARCH" = "arm64" ] && echo "arm64" || echo "amd64") && \
     HASH=$([ "$TARGETARCH" = "arm64" ] \
-      && echo "778b1913196dc9b9234e8fd366f64387efeb08c01930a1d2110dcb2ffd07e68b" \
-      || echo "12050095c8063bf4d34f9f6cbce6ba9fa8d0deea9d503d0570364feba093658e") && \
+      && echo "017b4f2124199c164579caff85c07839be1c79f6e5908b0f1dd3bccc775c6452" \
+      || echo "b2460688116f29ce33f1afe16d14fef3fa3db928e74ba55a6c9fed392c60ad69") && \
     curl -sfL -o /tmp/trufflehog.tar.gz \
       "https://github.com/trufflesecurity/trufflehog/releases/download/v${TRUFFLEHOG_VERSION}/trufflehog_${TRUFFLEHOG_VERSION}_linux_${ARCH}.tar.gz" && \
     echo "${HASH}  /tmp/trufflehog.tar.gz" | sha256sum -c - && \

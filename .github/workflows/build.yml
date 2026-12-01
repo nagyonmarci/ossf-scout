@@ -31,7 +31,7 @@ jobs:
 
       - name: Frontend audit
         working-directory: frontend
-        run: pnpm audit --prod --audit-level high
+        run: pnpm audit --audit-level high
 
       - name: Frontend test
         working-directory: frontend

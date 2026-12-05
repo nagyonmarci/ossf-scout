@@ -35,7 +35,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
 # Wolfi uses glibc (not musl), so all pre-built glibc binaries are compatible.
 FROM --platform=$BUILDPLATFORM cgr.dev/chainguard/wolfi-base@sha256:f451ed0bb366a673c00f8c785c525714aee443096c7e2376b7b98aa0b74c88d7 AS bintools
 ARG TARGETARCH
-ARG TRIVY_VERSION=0.76.2
+ARG TRIVY_VERSION=0.77.0
 ARG HELM_VERSION=4.3.2
 ARG ZIZMOR_VERSION=1.33.1
 ARG KUBELINTER_VERSION=0.8.3

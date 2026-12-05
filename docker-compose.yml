@@ -29,7 +29,7 @@ services:
   # Offline/air-gapped profile: Ollama sidecar — enable with:
   #   OLLAMA_BASE_URL=http://ollama:11434 docker compose --profile offline up
   ollama:
-    image: ollama/ollama:latest
+    image: ollama/ollama:latest@sha256:8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd
     profiles: [offline]
     volumes:
       - ollama_data:/root/.ollama

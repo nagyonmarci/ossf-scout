@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # Stage 1: frontend build
-FROM node:24-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 AS frontend
+FROM node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 AS frontend
 WORKDIR /app/frontend
 # pnpm version + sha512 pinned via packageManager in package.json; corepack verifies it
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
@@ -13,7 +13,7 @@ COPY frontend/ ./
 RUN pnpm run build
 
 # Stage 2: Go build + Go-based security tools
-FROM golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS builder
+FROM golang:1.27-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS builder
 RUN apk add --no-cache git
 WORKDIR /app
 COPY go.mod go.sum ./
@@ -33,7 +33,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
 
 # Stage 3: download arch-aware binary tools
 # Wolfi uses glibc (not musl), so all pre-built glibc binaries are compatible.
-FROM --platform=$BUILDPLATFORM cgr.dev/chainguard/wolfi-base@sha256:f451ed0bb366a673c00f8c785c525714aee443096c7e2376b7b98aa0b74c88d7 AS bintools
+FROM --platform=$BUILDPLATFORM cgr.dev/chainguard/wolfi-base@sha256:bfabb3bc945076de490603cd5bd0592c5cc1ae32b5f98450816754a08bd0ab3b AS bintools
 ARG TARGETARCH
 ARG TRIVY_VERSION=0.76.2
 ARG HELM_VERSION=4.3.2
@@ -87,7 +87,7 @@ RUN ARCH=$([ "$TARGETARCH" = "arm64" ] && echo "arm64" || echo "amd64") && \
     rm /tmp/trufflehog.tar.gz
 
 # Stage 4: runtime — Wolfi base for near-zero OS CVE surface
-FROM cgr.dev/chainguard/wolfi-base@sha256:f451ed0bb366a673c00f8c785c525714aee443096c7e2376b7b98aa0b74c88d7
+FROM cgr.dev/chainguard/wolfi-base@sha256:bfabb3bc945076de490603cd5bd0592c5cc1ae32b5f98450816754a08bd0ab3b
 
 LABEL org.opencontainers.image.title="ossf-scout" \
       org.opencontainers.image.description="Discover GitHub repositories where security practices are weakest" \

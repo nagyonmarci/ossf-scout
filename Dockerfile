@@ -29,14 +29,14 @@ RUN --mount=type=cache,target=/go/pkg/mod \
     go install github.com/ossf/scorecard/v5@v5.7.0 && \
     go install github.com/zricethezav/gitleaks/v8@v8.30.1 && \
     go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12 && \
-    go install github.com/google/osv-scanner/v2/cmd/osv-scanner@v2.7.1
+    go install github.com/google/osv-scanner/v2/cmd/osv-scanner@v2.8.0
 
 # Stage 3: download arch-aware binary tools
 # Wolfi uses glibc (not musl), so all pre-built glibc binaries are compatible.
 FROM --platform=$BUILDPLATFORM cgr.dev/chainguard/wolfi-base@sha256:f451ed0bb366a673c00f8c785c525714aee443096c7e2376b7b98aa0b74c88d7 AS bintools
 ARG TARGETARCH
-ARG TRIVY_VERSION=0.76.2
-ARG HELM_VERSION=4.3.2
+ARG TRIVY_VERSION=0.77.0
+ARG HELM_VERSION=4.3.3
 ARG ZIZMOR_VERSION=1.33.1
 ARG KUBELINTER_VERSION=0.8.3
 ARG TRUFFLEHOG_VERSION=3.100.1
